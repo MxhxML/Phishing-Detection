@@ -1,0 +1,30 @@
+paths:
+  raw_data: "data/raw/phishing_email_dataset.csv"
+  processed_data: "data/processed/train_test_split.csv"
+  results_dir: "data/results"
+  model_dir: "models"
+
+general:
+  seed: 42
+  test_size: 0.2
+  device: "cuda"  # ou "cpu"
+
+embeddings:
+  miniLM:
+    model_name: "sentence-transformers/all-MiniLM-L6-v2"
+    batch_size: 32
+  mpnet:
+    model_name: "sentence-transformers/all-mpnet-base-v2"
+    batch_size: 16
+
+classifier:
+  max_iter: 1000
+  n_jobs: -1
+
+finetune:
+  model_name: "google/flan-t5-small"
+  learning_rate: 5e-5
+  batch_size_train: 4
+  batch_size_eval: 4
+  num_train_epochs: 3
+  output_dir: "results/finetune"
